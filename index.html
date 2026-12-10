@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шахи проти комп’ютера</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Шахи проти комп’ютера</h1>
+
+    <div class="controls">
+      <label>Ваш колір
+        <select id="color">
+          <option value="w">Білі</option>
+          <option value="b">Чорні</option>
+        </select>
+      </label>
+      <label>Рівень
+        <select id="level">
+          <option value="easy">Легкий</option>
+          <option value="medium" selected>Середній</option>
+          <option value="hard">Складний</option>
+        </select>
+      </label>
+      <button id="new-game" type="button">Нова гра</button>
+      <button id="undo" type="button">Скасувати хід</button>
+      <button id="sound" type="button" aria-pressed="true">Звук: увімк.</button>
+      <button id="eval-toggle" type="button" aria-pressed="false">Оцінка позиції: вимк.</button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <div class="layout">
+      <div class="board-wrap">
+        <div id="cap-top" class="cap"></div>
+        <div class="board-row">
+          <div id="evalbar" class="evalbar off" aria-label="Шкала оцінки позиції">
+            <div id="eval-white" class="eval-white"></div>
+            <span id="eval-label" class="eval-label"></span>
+          </div>
+          <div id="board" class="board" aria-label="Шахова дошка"></div>
+        </div>
+        <div id="cap-bottom" class="cap"></div>
+      </div>
+      <aside>
+        <h2>Ходи</h2>
+        <ol id="moves"></ol>
+      </aside>
+    </div>
+
+    <p class="hint">Натисніть на свою фігуру, потім на підсвічене поле. Пішак, що дійшов до кінця, стає ферзем.</p>
+  </main>
+
+  <!-- chess.js: правила шахів, перевірка ходів, мат/пат -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
